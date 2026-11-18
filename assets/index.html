@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, user-scalable=no">
+<title>Pressure System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+    <!-- The town, drawn at 480 x 270 and blown up 4x for chunky pixels -->
+    <canvas id="world" width="480" height="270"></canvas>
+
+    <!-- Chet Barometer on the Channel 7 TV in the corner -->
+    <div id="chet">
+        <canvas id="chetFace" width="40" height="30"></canvas>
+        <div id="chetLabel">CH 7 · CHET BAROMETER</div>
+        <div id="chetSay">WELCOME TO BAYSIDE WEATHER!</div>
+    </div>
+
+    <!-- Suspicion meter -->
+    <div id="suspicion">
+        <div id="suspLabel">TOWN SUSPICION</div>
+        <div id="suspBar"><div id="suspFill"></div></div>
+    </div>
+
+    <!-- Live weather, score, menu buttons -->
+    <div id="topRight">
+        <div id="live">LIVE: --</div>
+        <div id="score">MISCHIEF 0</div>
+        <div id="dailyBadge">DAILY 0/3</div>
+        <div class="menuRow">
+            <button class="menuBtn" data-panel="daily">DAILY</button>
+            <button class="menuBtn" data-panel="shop">SHOP</button>
+            <button class="menuBtn" data-panel="town">MOOD</button>
+            <button class="menuBtn" data-panel="news">NEWS</button>
+        </div>
+        <div class="menuRow">
+            <button class="menuBtn" data-panel="almanac">ALMANAC</button>
+            <button class="menuBtn" data-panel="challenges">CHALLENGES</button>
+            <button class="menuBtn" data-panel="events">EVENTS</button>
+            <button class="menuBtn" data-panel="settings">⚙</button>
+        </div>
+    </div>
+
+    <!-- Camera: Downtown Bayside on the left, Shoreline Park on the right -->
+    <button id="panL" class="pan hidden">◀ TOWN</button>
+    <button id="panR" class="pan">PARK ▶</button>
+    <div id="areaName">DOWNTOWN BAYSIDE</div>
+
+    <!-- Current challenge -->
+    <div id="challengeBar" class="hidden"></div>
+
+    <!-- The random event happening now -->
+    <div id="eventBar" class="hidden"></div>
+
+    <!-- Weather tools -->
+    <div id="toolbar"></div>
+
+    <!-- Pop-up notices (new prank found, challenge done) -->
+    <div id="toast" class="hidden"></div>
+
+    <!-- Panels -->
+    <div id="panel" class="hidden">
+        <div id="panelTitle"></div>
+        <div id="panelBody"></div>
+        <button id="panelClose">CLOSE</button>
+    </div>
+
+    <!-- Title screen -->
+    <div id="title">
+        <div id="titleName">PRESSURE SYSTEM</div>
+        <div id="titleSub">THE SKY HAS OPINIONS</div>
+        <div id="titleHow">YOU ARE THE WEATHER OVER BAYSIDE.<br>PICK A TOOL BELOW, THEN TAP A CITIZEN OR SPOT.<br>FOR GUST AND RAINBOW, DRAG ACROSS THE SCREEN.</div>
+        <div id="titleTap" class="blink">TAP TO START</div>
+    </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

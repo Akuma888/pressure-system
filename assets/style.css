@@ -1,0 +1,291 @@
+html, body {
+    margin: 0;
+    height: 100%;
+    background: #0a1028;
+    overflow: hidden;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: none;
+}
+
+/* A fixed 1920x1080 canvas, scaled to fit the screen by game.js */
+#stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    transform-origin: 0 0;
+    overflow: hidden;
+    font-family: "Courier New", Consolas, monospace;
+    font-weight: 700;
+    color: #fff;
+}
+
+#world {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    transform: translateZ(0);
+}
+
+.hidden { display: none !important; }
+.sh { text-shadow: 3px 3px 0 #000; }
+
+/* Chet's TV */
+#chet {
+    position: absolute;
+    left: 20px;
+    top: 20px;
+    width: 560px;
+    height: 150px;
+    background: #14182a;
+    border: 6px solid #5a4a3a;
+    border-radius: 14px;
+    box-shadow: inset 0 0 0 4px #000;
+}
+#chetFace {
+    position: absolute;
+    left: 14px;
+    top: 14px;
+    width: 160px;
+    height: 120px;
+    image-rendering: pixelated;
+    background: #2a3a7a;
+}
+#chetLabel {
+    position: absolute;
+    left: 186px;
+    top: 12px;
+    font-size: 22px;
+    color: #ff5a4a;
+}
+#chetSay {
+    position: absolute;
+    left: 186px;
+    top: 42px;
+    width: 356px;
+    font-size: 26px;
+    line-height: 1.2;
+    color: #ffe14a;
+    text-shadow: 2px 2px 0 #000;
+}
+
+/* Suspicion */
+#suspicion {
+    position: absolute;
+    left: 640px;
+    top: 24px;
+    width: 640px;
+}
+#suspLabel { font-size: 26px; text-align: center; text-shadow: 3px 3px 0 #000; }
+#suspBar {
+    margin-top: 6px;
+    height: 34px;
+    background: #000;
+    border: 4px solid #fff;
+}
+#suspFill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #5be37d, #ffe14a 60%, #ff3a2a);
+    transition: width .3s;
+}
+#suspicion.protest #suspLabel { color: #ff3a2a; }
+
+#topRight {
+    position: absolute;
+    right: 24px;
+    top: 20px;
+    width: 560px;
+    text-align: right;
+}
+#live, #score { font-size: 26px; text-shadow: 3px 3px 0 #000; }
+#score { color: #ffe14a; margin-top: 4px; }
+.menuRow { margin-top: 10px; }
+#dailyBadge { font-size: 22px; color: #7fe3ff; margin-top: 4px; text-shadow: 3px 3px 0 #000; }
+
+/* Camera pan buttons and the area name */
+.pan {
+    position: absolute;
+    top: 470px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 30px;
+    color: #fff;
+    background: rgba(42, 26, 90, .8);
+    border: 4px solid #ffe14a;
+    padding: 18px 16px;
+}
+#panL { left: 10px; }
+#panR { right: 10px; }
+#areaName {
+    position: absolute;
+    left: 24px;
+    top: 186px;
+    font-size: 26px;
+    color: #ffe14a;
+    text-shadow: 3px 3px 0 #000;
+}
+
+/* Daily card, shop, town, news */
+.goal { padding: 14px; margin-bottom: 10px; border: 3px solid #3a4a8a; }
+.goal.done { border-color: #5be37d; color: #5be37d; }
+.goal .bar { margin-top: 8px; height: 18px; background: #000; border: 2px solid #fff; }
+.goal .bar div { height: 100%; background: #ffe14a; }
+.goal.done .bar div { background: #5be37d; }
+.note { margin-top: 12px; color: #7fe3ff; }
+.shopItem { padding: 12px; margin-bottom: 10px; border: 3px solid #3a4a8a; overflow: hidden; }
+.shopItem button { font-family: inherit; font-weight: 700; font-size: 24px; float: right; background: #2a1a5a; color: #fff; border: 3px solid #ffe14a; padding: 6px 14px; }
+.shopItem button:disabled { opacity: .4; }
+.shopItem .lvl { color: #ffd700; }
+.shopItem .desc { color: #9ab; font-size: 22px; }
+.mood { display: flex; align-items: center; padding: 6px 0; border-bottom: 2px solid #2a3a7a; }
+.mood .who { width: 300px; color: #ffe14a; }
+.mood .bar { width: 400px; height: 20px; background: #000; border: 2px solid #fff; margin-right: 20px; }
+.mood .bar div { height: 100%; }
+.mood .def { flex: 1; color: #7fe3ff; font-size: 22px; }
+.clip { padding: 10px 0; border-bottom: 2px solid #2a3a7a; }
+.clip .when { color: #7fe3ff; font-size: 20px; }
+.clip .h { color: #fff; }
+.entry.holiday .t { color: #ff9a3a; }
+.menuBtn, #panelClose {
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 26px;
+    color: #fff;
+    background: #2a1a5a;
+    border: 4px solid #ffe14a;
+    padding: 10px 18px;
+    margin-left: 8px;
+}
+
+#challengeBar {
+    position: absolute;
+    left: 640px;
+    top: 110px;
+    width: 640px;
+    padding: 10px;
+    text-align: center;
+    font-size: 24px;
+    background: rgba(10, 16, 40, .85);
+    border: 4px solid #7fe3ff;
+}
+
+/* Tools */
+#toolbar {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 1920px;
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding-top: 10px;
+    background: #0a1028;   /* solid: see-through over the redrawn canvas flickered on the tablet */
+    border-top: 4px solid #ffe14a;
+    transform: translateZ(0);   /* its own layer, so the canvas redraws never repaint it */
+    will-change: transform;
+}
+.tool {
+    position: relative;
+    width: 134px;
+    height: 124px;
+    font-family: inherit;
+    font-weight: 700;
+    color: #fff;
+    background: #1a2450;
+    border: 5px solid #3a4a8a;
+    border-radius: 12px;
+    padding: 0;
+    overflow: hidden;
+}
+.tool .ico { font-size: 48px; line-height: 70px; display: block; }
+.tool .name { font-size: 17px; display: block; }
+.tool.on { border-color: #ffe14a; background: #2a1a5a; box-shadow: 0 0 18px #ffe14a; }
+.tool .cool {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, .6);
+    transform: scaleY(0);
+    transform-origin: bottom;
+}
+.tool.off { opacity: .4; }
+.tool.sun { background: #6a4a00; border-color: #ffd700; }
+.tool.sun.pulse { animation: pulse .8s infinite alternate; }
+@keyframes pulse { to { box-shadow: 0 0 30px #ffd700; } }
+
+#toast {
+    position: absolute;
+    left: 460px;
+    top: 280px;
+    width: 1000px;
+    padding: 20px;
+    text-align: center;
+    background: rgba(42, 26, 90, .95);
+    border: 6px solid #ffe14a;
+    box-shadow: 0 0 40px #ffe14a;
+}
+#toast .big { font-size: 48px; color: #ffe14a; text-shadow: 4px 4px 0 #000; }
+#toast .small { font-size: 28px; margin-top: 8px; }
+
+#panel {
+    position: absolute;
+    left: 260px;
+    top: 120px;
+    width: 1400px;
+    height: 760px;
+    background: #0a1028f2;
+    border: 6px solid #ffe14a;
+    padding: 20px 30px;
+    box-sizing: border-box;
+}
+#panelTitle { font-size: 44px; color: #ffe14a; text-align: center; text-shadow: 4px 4px 0 #000; }
+#panelBody {
+    margin-top: 16px;
+    height: 560px;
+    overflow-y: auto;
+    font-size: 26px;
+}
+#panelClose { position: absolute; right: 24px; bottom: 20px; }
+.entry { display: flex; padding: 8px 0; border-bottom: 2px solid #2a3a7a; }
+.entry .n { width: 60px; color: #7fe3ff; }
+.entry .t { width: 470px; color: #ffe14a; }
+.entry .d { flex: 1; }
+.entry.locked .t, .entry.locked .d { color: #556; }
+.chal { padding: 12px; margin-bottom: 10px; border: 3px solid #3a4a8a; }
+.chal button { font-family: inherit; font-weight: 700; font-size: 24px; float: right; background: #2a1a5a; color: #fff; border: 3px solid #ffe14a; padding: 6px 14px; }
+.chal .stars { color: #ffd700; }
+.setting { padding: 14px 0; border-bottom: 2px solid #2a3a7a; }
+.setting button { font-family: inherit; font-weight: 700; font-size: 24px; float: right; background: #2a1a5a; color: #fff; border: 3px solid #ffe14a; padding: 6px 14px; }
+
+#title {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    background: rgba(5, 8, 24, .82);
+    text-align: center;
+}
+#titleName { margin-top: 220px; font-size: 130px; color: #ffe14a; text-shadow: 8px 8px 0 #c83a00; letter-spacing: 6px; }
+#titleSub { font-size: 44px; color: #7fe3ff; margin-top: 10px; text-shadow: 4px 4px 0 #000; }
+#titleHow { font-size: 32px; margin-top: 70px; line-height: 1.6; text-shadow: 3px 3px 0 #000; }
+#titleTap { font-size: 56px; margin-top: 80px; color: #fff; text-shadow: 4px 4px 0 #000; }
+.blink { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Pixel-art tool icons (drawn in game.js), sized like the font symbols */
+.tool .pxico { width: 48px; height: 48px; image-rendering: pixelated; vertical-align: middle; }
+
+/* The random event banner */
+#eventBar { position: absolute; left: 640px; top: 176px; width: 640px; padding: 8px; text-align: center; font-size: 24px; color: #ffe14a; background: rgba(42, 26, 90, .88); border: 4px solid #ffe14a; }
