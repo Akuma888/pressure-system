@@ -97,9 +97,9 @@ const CAST = [
     { id: 'opal', name: 'OPAL', skin: '#f0c8a8', shirt: '#9a6ad0', pants: '#5a4a8a', hair: '#d8d8e0', hat: 'none', glasses: true,
       routine: [['porch', 6], ['mailbox', 2], ['lanegarden', 3], ['lanestroll', 2]], lane: true },
     { id: 'milo', name: 'MILO', skin: '#c88a5a', shirt: '#3ac8a0', pants: '#3a4a8a', hair: '#2a1a0a', hat: 'cap', hatColor: '#e8302a', small: true,
-      routine: [['swing', 5], ['lanestroll', 3], ['sprinkler', 2]], lane: true },
+      routine: [['swing', 5], ['lanestroll', 3], ['sprinkler', 2], ['pool', 3]], lane: true },
     { id: 'mae', name: 'MAE', skin: '#c88a5a', shirt: '#ffd23a', pants: '#e84a8a', hair: '#2a1a0a', hat: 'none', longHair: true, small: true,
-      routine: [['swing', 5], ['lanestroll', 3], ['sprinkler', 2]], lane: true }
+      routine: [['swing', 5], ['lanestroll', 3], ['sprinkler', 2], ['pool', 3]], lane: true }
 ];
 // Ball field and marina spots in Shoreline Park
 const PARK = { mound: { x: 690, y: 224 }, plate: { x: 650, y: 229 }, outfield: { x: 742, y: 216 }, dugout: { x: 772, y: 230 } };
@@ -242,7 +242,16 @@ const ALMANAC = [
     ['frozen_derby', 'FROZEN DERBY', 'Fishing competition: freeze the bay mid-contest.'],
     ['wipeout', 'WIPEOUT', 'Surfing competition: gust up a monster wave.'],
     ['frozen_wave', 'SURF\'S DOWN', 'Surfing competition: freeze the bay with the surfers on it.'],
-    ['riptide', 'RIPTIDE', 'Coastal flooding: gust someone standing in the surge.']
+    ['riptide', 'RIPTIDE', 'Coastal flooding: gust someone standing in the surge.'],
+    ['beware_of_dog', 'BEWARE OF DOG', 'Zap Biscuit\'s doghouse on Seaside Lane and let him chase someone.'],
+    ['wet_dog', 'WET DOG', 'Rain on Biscuit\'s doghouse so he shakes himself dry on the neighbors.'],
+    ['gnome_tipping', 'GNOME TIPPING', 'Gust over Gerald the garden gnome.'],
+    ['gnome_alone', 'IT MOVED!', 'Zap Gerald the gnome and watch him waddle.'],
+    ['off_her_rocker', 'OFF HER ROCKER', 'Gust Opal while she rocks on her porch.'],
+    ['chimney_sweep', 'CHIMNEY SWEEP', 'Zap a cottage chimney to puff soot on the folks below.'],
+    ['tiny_rink', 'TINY RINK', 'Freeze the kiddie pool with a twin in it.'],
+    ['dry_spell', 'DRY SPELL', 'Heat wave the kiddie pool dry.'],
+    ['weathervane', 'DIRECT HIT', 'Zap the weathervane on the pink cottage.']
 ];
 // Holiday-only pranks (shown separately; they only work while the holiday decorations are up)
 const HOLIDAY_PRANKS = [
@@ -1166,6 +1175,15 @@ const NEWS = {
     wipeout: ['MONSTER WAVE WIPES OUT SURF CONTEST', 'SURFERS WIPE OUT, JUDGES GIVE 10s'],
     frozen_wave: ['SURFERS FROZEN MID-WAVE', 'SURF CONTEST CANCELED: BAY IS ICE'],
     riptide: ['{n} SWEPT AWAY BY STORM SURGE', 'FLOOD WATERS GIVE {n} A FREE SWIM'],
+    beware_of_dog: ['BISCUIT THE DOG CHASES {n} DOWN SEASIDE LANE', 'LANE DOG WAKES UP GRUMPY'],
+    wet_dog: ['WET DOG SHAKES OFF ON NEIGHBORS', 'BISCUIT\'S BATH BECOMES EVERYONE\'S BATH'],
+    gnome_tipping: ['GARDEN GNOME TOPPLED BY WIND', 'GERALD THE GNOME TAKES A TUMBLE'],
+    gnome_alone: ['RESIDENT SWEARS GARDEN GNOME MOVED', 'GNOME SPOTTED WALKING, DENIES IT'],
+    off_her_rocker: ['OPAL BLOWN OFF HER ROCKING CHAIR', 'PORCH ROCKER TIPS IN FREAK GUST'],
+    chimney_sweep: ['CHIMNEY PUFFS SOOT ON SEASIDE LANE', 'RESIDENTS COVERED IN SOOT, BLAME SKY'],
+    tiny_rink: ['KIDDIE POOL FREEZES INTO ICE RINK', 'TWINS GO SKATING IN JULY... OR WHENEVER'],
+    dry_spell: ['KIDDIE POOL EVAPORATES', 'TWINS LEFT WITH AN EMPTY POOL'],
+    weathervane: ['LIGHTNING STRIKES WEATHERVANE', 'WEATHERVANE SPINS LIKE A TOP'],
     spooky_fog: ['FOG SPOOKS TRICK-OR-TREATERS', 'SEASIDE LANE: TOO SPOOKY'],
     unmasked: ['LITTLE GHOST UNMASKED BY WIND', 'HALLOWEEN GHOST REVEALED AS {n}'],
     soggy_sleigh: ['SANTA\'S SLEIGH GETS SOAKED', 'SOGGY SANTA WAVES ANYWAY'],
@@ -2317,7 +2335,14 @@ const COTTAGES = [{ x: 990, w: 50, wall: '#ffe08a', roof: '#c85a3a' }, { x: 1080
 const MAILBOX = { x: 1066, y: 214, burstT: 0 };
 const SPRINKLER = { x: 1192, y: 231, ice: false };
 const DOGHOUSE = { x: 1374, y: 230, wakeT: 0 };
-const GNOME = { x: 1404, y: 230, gone: false };
+const GNOME = { x: 1404, y: 230, gone: false, tipT: 0, walkT: 0, ox: 0 };
+// Biscuit, the lane's dog: asleep in his doghouse until you bother him (drawn like Pepper, with his own colors)
+const BISCUIT = { out: false, x: 1374, y: 232, tx: 1374, face: -1, t: 0, target: null, caught: new Set(), shakeT: 0,
+    skin: '#c8a06a', hair: '#8a6a3a', staticT: 0, heatT: 0, sayT: 0, say: '' };
+const ROCKER = { x: 1050, y: 214, flipT: 0 };
+const POOL = { x: 1162, y: 230, ice: false, dryT: 0 };   // the twins' inflatable kiddie pool
+const VANE = { x: 1325, y: 132, a: 0, spinT: 0, glowT: 0 };   // weathervane on the pink cottage
+const chimneyX = c => c.x + c.w - 14;   // chimney on the right side of each roof (top at y 145)
 const SWINGS = { x1: 1252, x2: 1290, top: 190 };
 
 function laneChoose(p) {
@@ -2326,7 +2351,7 @@ function laneChoose(p) {
     p.routine.forEach(([a, w]) => { for (let i = 0; i < w; i++) bag.push(a); });
     const a = pick(bag);
     p.activity = a;
-    const sp = a === 'swing' ? (p.id === 'milo' ? LSPOTS.swing1 : LSPOTS.swing2) : a === 'lanestroll' ? { x: rnd(LANE_X1 + 10, LANE_X2 - 10), y: rnd(222, 232) } : LSPOTS[a];
+    const sp = a === 'swing' ? (p.id === 'milo' ? LSPOTS.swing1 : LSPOTS.swing2) : a === 'pool' ? { x: POOL.x + (p.id === 'milo' ? -5 : 5), y: 229 } : a === 'lanestroll' ? { x: rnd(LANE_X1 + 10, LANE_X2 - 10), y: rnd(222, 232) } : LSPOTS[a];
     p.tx = sp.x; p.ty = sp.y;
     p.wait = a === 'porch' ? rnd(15, 25) : a === 'swing' ? rnd(12, 20) : rnd(5, 10);
     return true;
@@ -2341,13 +2366,67 @@ function laneZap(x, y, target) {
         unlock('special_delivery'); addScore(15);
         return true;
     }
-    if (!target && Math.abs(x - DOGHOUSE.x) < 12 && y > 214 && y < 236) { bolt(DOGHOUSE.x, 216); SFX.zap(); DOGHOUSE.wakeT = 4; word(DOGHOUSE.x, 206, 'WOOF! WOOF!'); SFX.woof(); return true; }
+    // Zap the doghouse: Biscuit charges out and chases the lane folks around
+    if (!target && Math.abs(x - DOGHOUSE.x) < 12 && y > 212 && y < 236) {
+        bolt(DOGHOUSE.x, 216); SFX.zap(); SFX.woof();
+        word(DOGHOUSE.x, 204, 'WOOF! WOOF! WOOF!');
+        Object.assign(BISCUIT, { out: true, x: DOGHOUSE.x, y: 232, t: 0, target: null, caught: new Set() });
+        return true;
+    }
+    // Zap the gnome: it comes to life and waddles about... then freezes when someone looks
+    if (!target && !GNOME.gone && Math.abs(x - (GNOME.x + GNOME.ox)) < 9 && y > 212 && y < 236) {
+        bolt(GNOME.x + GNOME.ox, 216); SFX.zap(); GNOME.walkT = 4; GNOME.tipT = 0;
+        word(GNOME.x, 206, 'BZZT... HUP HUP!', '#7fe3ff');
+        return true;
+    }
+    // Zap a chimney: a puff of soot over everyone near that cottage
+    for (const c of COTTAGES) {
+        const cx = chimneyX(c) + 3;
+        if (Math.abs(x - cx) > 7 || y < 138 || y > 160) continue;
+        bolt(cx, 145); SFX.zap(); noise(0.5, 0.3, 400, 0.5);
+        particles(cx, 140, 20, '#2a2a2a', 10, 20, 2); c.sootT = 3;
+        word(cx, 130, 'POOF!', '#8a8a8a');
+        let hit = 0;
+        people.forEach(p => { if (p.lane && !p.swim && Math.abs(p.x - (c.x + c.w / 2)) < 32) { p.sootT = 7; hit++; sayP(p, pick(['COUGH! COUGH!', 'WHO LIT THE FIREPLACE?!', 'I\'M ALL SOOTY!']), 1.8); annoy(p, 'shock'); } });
+        if (hit) { unlock('chimney_sweep'); addScore(10 * hit); }
+        return true;
+    }
+    // Zap the weathervane: a direct hit, spinning and glowing
+    if (Math.abs(x - VANE.x) < 9 && y > VANE.y - 8 && y < VANE.y + 16) {
+        bolt(VANE.x, VANE.y - 2); SFX.zap(); VANE.glowT = 3; VANE.spinT = 3;
+        word(VANE.x, VANE.y - 14, 'DIRECT HIT!', '#ffe14a'); unlock('weathervane'); addScore(15);
+        return true;
+    }
     return false;
+}
+
+// Biscuit shakes himself dry all over whoever is near
+function biscuitShake() {
+    const bx = BISCUIT.out ? BISCUIT.x : DOGHOUSE.x;
+    BISCUIT.shakeT = 1.4; DOGHOUSE.wakeT = Math.max(DOGHOUSE.wakeT, 2);
+    word(bx, 206, 'SHAKE SHAKE SHAKE!', '#7fc8ff'); SFX.splash();
+    for (let i = 0; i < 18; i++) fx.push({ k: 'dot', x: bx, y: 222, vx: rnd(-90, 90), vy: rnd(-60, -10), color: '#7fc8ff', t: 0, life: rnd(0.5, 1) });
+    let hit = 0;
+    people.forEach(p => { if (!p.dog && !p.swim && Math.abs(p.x - bx) < 34) { p.wetT = Math.max(p.wetT, 10); hit++; sayP(p, pick(['EWW! WET DOG!', 'BISCUIT, NO!', 'NOW I SMELL LIKE DOG!']), 1.8); } });
+    if (hit) { unlock('wet_dog'); addScore(10 * hit); }
 }
 
 function laneTool(id, x, y, ex, ey) {
     if (x < LANE_X1 - 30) return;
     if (id === 'freeze' && !SPRINKLER.ice && dist(x, y, SPRINKLER.x, SPRINKLER.y - 6) < 55) { SPRINKLER.ice = true; word(SPRINKLER.x, SPRINKLER.y - 22, 'FROZEN FOUNTAIN... ER, SPRINKLER!', '#bfefff'); unlock('frozen_sprinkler'); }
+    // Kiddie pool: freeze it into a tiny rink, dry it up with heat, refill it with rain
+    if (id === 'freeze' && !POOL.ice && POOL.dryT <= 0 && dist(x, y, POOL.x, POOL.y) < 55) {
+        POOL.ice = true; word(POOL.x, POOL.y - 18, 'TINY RINK!', '#bfefff');
+        if (people.some(p => p.activity === 'pool' && Math.abs(p.tx - p.x) < 3)) unlock('tiny_rink');
+    }
+    if (id === 'heat' && POOL.dryT <= 0 && dist(x, y, POOL.x, POOL.y) < 55) {
+        POOL.dryT = 25; POOL.ice = false; word(POOL.x, POOL.y - 18, 'EVAPORATED!', '#ff9a3a');
+        people.filter(p => p.activity === 'pool').forEach(p => sayP(p, 'AWW! WHERE\'D THE WATER GO?', 1.8));
+        unlock('dry_spell'); addScore(10);
+    }
+    if (id === 'downpour' && POOL.dryT > 0 && Math.abs(x - POOL.x) < 40) { POOL.dryT = 0; word(POOL.x, POOL.y - 18, 'REFILLED!', '#7fc8ff'); }
+    // Rain on Biscuit or his doghouse: he shakes it off on the neighbors
+    if (id === 'downpour' && (Math.abs(x - DOGHOUSE.x) < 30 || (BISCUIT.out && Math.abs(x - BISCUIT.x) < 25))) BISCUIT.shakeAt = clock + 1.2;   // on the game clock, so it can't be delayed
     if (id === 'gust') {
         let dx = ex - x, dy = ey - y, len = Math.hypot(dx, dy);
         if (len < 12) { dx = 60; dy = 0; len = 60; }
@@ -2359,15 +2438,72 @@ function laneTool(id, x, y, ex, ey) {
             unlock('loop_de_loop'); addScore(15);
         });
         if (near(DOGHOUSE.x, 222, 40)) { DOGHOUSE.wakeT = 3; word(DOGHOUSE.x, 206, 'ARF?'); }
+        const ux = dx / len;
+        // The gnome tips over; Opal comes to stand him back up
+        if (!GNOME.gone && GNOME.tipT <= 0 && near(GNOME.x + GNOME.ox, GNOME.y - 6, 40)) {
+            GNOME.tipT = 10; GNOME.walkT = 0; GNOME.ox = clamp(GNOME.ox + (ux >= 0 ? 8 : -8), -14, 14);
+            word(GNOME.x, 208, 'TIP!', '#ffffff'); unlock('gnome_tipping'); addScore(10);
+            const o = P('opal');
+            if (!o.swim && !o.spun && o.downT <= 0 && o.frozenT <= 0 && o.activity !== 'treat') { o.activity = 'gnome'; o.tx = clampWalk(o, GNOME.x + GNOME.ox - 8); o.ty = 230; o.wait = 3; sayP(o, 'GERALD! NO!', 1.8); }
+        }
+        // Opal gets blown right off her rocking chair
+        const o = P('opal');
+        if (o.activity === 'porch' && Math.abs(o.tx - o.x) < 3 && !o.swim && near(ROCKER.x, ROCKER.y, 45)) {
+            ROCKER.flipT = 6; o.downT = Math.max(o.downT, 1.4); o.vx = ux * 40;
+            word(ROCKER.x, 196, 'OFF HER ROCKER!', '#ffe14a'); sayP(o, 'WHOA, NELLIE!', 1.8);
+            unlock('off_her_rocker'); addScore(15);
+        }
+        if (near(VANE.x, VANE.y + 4, 40)) VANE.spinT = 4;
     }
 }
-function laneThaw() { SPRINKLER.ice = false; }
+function laneThaw() { SPRINKLER.ice = false; POOL.ice = false; }
 
 function laneUpdate(dt) {
     MAILBOX.burstT = Math.max(0, MAILBOX.burstT - dt);
     DOGHOUSE.wakeT = Math.max(0, DOGHOUSE.wakeT - dt);
+    ROCKER.flipT = Math.max(0, ROCKER.flipT - dt);
+    BISCUIT.shakeT = Math.max(0, BISCUIT.shakeT - dt);
+    if (BISCUIT.shakeAt && clock >= BISCUIT.shakeAt) { BISCUIT.shakeAt = 0; biscuitShake(); }
+    COTTAGES.forEach(c => { c.sootT = Math.max(0, (c.sootT || 0) - dt); });
+    if (POOL.dryT > 0) { POOL.dryT -= dt; if (POOL.dryT <= 0) word(POOL.x, POOL.y - 18, 'REFILLED!', '#7fc8ff'); }
+    // Weathervane: points with the wind, spins wildly after a gust
+    VANE.glowT = Math.max(0, VANE.glowT - dt);
+    if (VANE.spinT > 0) { VANE.spinT -= dt; VANE.a += dt * 14; } else VANE.a += (Math.sin(clock * 0.3) * 0.6 + (liveWindy() ? 0.8 : 0) - Math.sin(VANE.a) * 0.3) * dt;
+    // The gnome: back on its feet after a tip, or waddling after a zap
+    if (GNOME.tipT > 0) { GNOME.tipT -= dt; if (GNOME.tipT <= 0) { GNOME.ox = 0; const o = P('opal'); if (Math.abs(o.x - GNOME.x) < 40) sayP(o, 'THERE YOU GO, GERALD.', 1.8); } }
+    if (GNOME.walkT > 0) {
+        GNOME.walkT -= dt; GNOME.ox = clamp(GNOME.ox + Math.sin(clock * 3) * 14 * dt, -14, 14);
+        if (GNOME.walkT <= 0) { const o = P('opal'); sayP(o, 'DID THAT GNOME JUST... MOVE?!', 2.2); unlock('gnome_alone'); addScore(15); }
+    }
+    // Biscuit chases the lane folks, then trots home and goes back to sleep
+    const B = BISCUIT;
+    if (B.out) {
+        B.t += dt;
+        if (B.t < 9 && (!B.target || B.target.swim || B.target.spun || B.caught.has(B.target)))
+            B.target = people.filter(p => p.lane && !p.swim && !p.spun && visible(p) && !B.caught.has(p)).sort((p, q) => Math.abs(p.x - B.x) - Math.abs(q.x - B.x))[0] || null;
+        const home = B.t >= 9 || !B.target;
+        const tx = home ? DOGHOUSE.x : B.target.x, ty = home ? 232 : B.target.y;
+        const d = dist(B.x, B.y, tx, ty);
+        if (d > 1) { B.x += (tx - B.x) / d * Math.min(d, 55 * dt); B.y += (ty - B.y) / d * Math.min(d, 55 * dt); B.face = tx < B.x ? -1 : 1; }
+        B.x = clamp(B.x, LANE_X1 + 6, LANE_X2 - 6); B.tx = tx;
+        if (!home && d < 6) {
+            const p = B.target;
+            B.caught.add(p); p.jumpT = 0.4;
+            if (p.downT <= 0 && p.frozenT <= 0) { p.tx = clampWalk(p, p.x + (p.x < B.x ? -70 : 70)); p.ty = p.y; p.wait = 2; p.activity = 'flee'; }
+            word(p.x, p.y - 36, 'WOOF! WOOF!'); SFX.woof(); sayP(p, pick(['AAAH! BISCUIT!', 'NICE DOGGY! NICE DOGGY!', 'HE\'S AFTER MY SOCKS!']), 1.6);
+            unlock('beware_of_dog'); addScore(10);
+        }
+        if (home && d < 3) { B.out = false; DOGHOUSE.wakeT = 1.5; }
+    }
     people.forEach(p => {
         if (!p.lane) return;
+        p.sootT = Math.max(0, (p.sootT || 0) - dt);
+        // The kiddie pool: splashing, slipping on the ice, or sitting in an empty pool
+        if (p.activity === 'pool' && Math.abs(p.tx - p.x) < 3 && p.downT <= 0 && p.frozenT <= 0) {
+            if (POOL.ice) { if (Math.random() < dt * 0.8) { p.jumpT = 0.4; word(p.x, p.y - 32, pick(['WHEE! A RINK!', 'SLIP SLIDE!']), '#bfefff'); unlock('tiny_rink'); } }
+            else if (POOL.dryT > 0) { if (Math.random() < dt * 0.1) sayP(p, 'AWW, IT\'S EMPTY.', 1.4); }
+            else if (Math.random() < dt * 2) { particles(p.x, p.y - 2, 3, '#7fc8ff', 3, 18, 0.5); p.wetT = Math.max(p.wetT, 6); if (Math.random() < 0.1) word(p.x, p.y - 30, 'SPLASH!', '#7fc8ff'); }
+        }
         p.loopT = Math.max(0, (p.loopT || 0) - dt);
         const swinging = p.activity === 'swing' && Math.abs(p.tx - p.x) < 2 && p.zapT <= 0 && p.frozenT <= 0;
         p.drawDX = p.loopT > 0 ? Math.sin(p.loopT * 8) * 10 : swinging ? Math.sin(clock * 2.5 + (p.id === 'mae' ? 1.5 : 0)) * 5 : 0;
@@ -2382,6 +2518,11 @@ function laneUpdate(dt) {
 function cottage(c, haunted) {
     const { x, w } = c, top = 160;
     const wall = haunted ? '#4a3a5a' : c.wall, roof = haunted ? '#2a1a3a' : c.roof;
+    // Chimney (behind the roof edge), with a wisp of smoke on cool evenings or a soot cloud after a zap
+    const chx = chimneyX(c);
+    px(chx - 1, 144, 8, 14, INK); px(chx, 145, 6, 13, haunted ? '#3a2a3a' : '#a84a3a'); px(chx - 1, 143, 8, 2, '#5a5a5a');
+    if (c.sootT > 0) { ctx.globalAlpha = Math.min(1, c.sootT); for (let i = 0; i < 4; i++) px(chx - 6 + i * 4, 128 - i % 2 * 3 - (3 - c.sootT) * 4, 8, 6, '#3a3a3a'); ctx.globalAlpha = 1; }
+    else if (nightish() || isWinter()) for (let i = 0; i < 3; i++) { const k = (clock * 0.5 + i / 3) % 1; ctx.globalAlpha = 0.5 * (1 - k); px(chx + 1 + Math.sin(k * 6 + i) * 3, 140 - k * 22, 4, 3, '#d8d8e0'); ctx.globalAlpha = 1; }
     for (let r = 0; r < 16; r++) { const inset = Math.round((16 - r) * (w / 2 + 3) / 16); px(x - 3 + inset - 1, top - 16 + r, w + 6 - inset * 2 + 2, 1, INK); px(x - 3 + inset, top - 16 + r, w + 6 - inset * 2, 1, roof); }
     px(x - 1, top - 1, w + 2, 41, INK); px(x, top, w, 40, wall);
     px(x + 4, top + 1, w - 8, 1, '#ffffff33');
@@ -2407,11 +2548,24 @@ function drawLane(day) {
     ptext('SEASIDE LN', LANE_X1 + 17, 180, '#ffffff');
     // Cottages (the middle one turns into a haunted house for Halloween)
     COTTAGES.forEach((c, i) => cottage(c, i === 1 && ev && ev.def.id === 'halloween'));
+    // Weathervane on the pink cottage (spins after a gust, glows after a zap)
+    {
+        const v = VANE, len = Math.round(Math.cos(v.a) * 7), col = v.glowT > 0 && Math.floor(clock * 10) % 2 ? '#fff6a0' : '#2a2a3a';
+        px(v.x, v.y, 1, 12, '#2a2a3a'); px(v.x - 3, v.y + 6, 7, 1, '#2a2a3a');
+        px(v.x + Math.min(0, len), v.y + 1, Math.abs(len) + 1, 2, col);
+        if (len !== 0) { px(v.x + len + (len > 0 ? 0 : -1), v.y, 2, 4, col); px(v.x - len - (len > 0 ? 2 : -1), v.y - 1, 2, 2, col); }
+        if (v.glowT > 0 && Math.random() < 0.5) px(v.x + rnd(-6, 6), v.y + rnd(-4, 6), 1, 1, '#7fe3ff');
+    }
     // Picket fences
     [[1040, 1080], [1130, 1146], [1350, 1428]].forEach(([a, b]) => { for (let x = a; x < b; x += 4) { px(x, 205, 2, 10, '#f0f0f0'); px(x, 204, 2, 1, '#d8d8d8'); } px(a, 208, b - a, 1, '#e0e0e0'); px(a, 212, b - a, 1, '#e0e0e0'); });
     // Porch rocking chair
-    const rk = Math.round(Math.sin(clock * 2) * 1);
-    px(1052 + rk, 206, 2, 12, '#6a4a2a'); px(1046 + rk, 212, 8, 2, '#8a5a3a'); px(1044, 219, 12, 1, '#6a4a2a');
+    if (ROCKER.flipT > 0) { px(1042, 216, 13, 2, '#8a5a3a'); px(1040, 218, 3, 2, '#6a4a2a'); px(1052, 214, 2, 5, '#6a4a2a'); }   // tipped over backward
+    else { const rk = Math.round(Math.sin(clock * 2) * 1); px(1052 + rk, 206, 2, 12, '#6a4a2a'); px(1046 + rk, 212, 8, 2, '#8a5a3a'); px(1044, 219, 12, 1, '#6a4a2a'); }
+    // Kiddie pool (water, a tiny rink, or empty)
+    const pl = POOL;
+    px(pl.x - 13, pl.y - 6, 26, 7, INK); px(pl.x - 12, pl.y - 5, 24, 5, '#ff8ac0'); px(pl.x - 12, pl.y - 5, 24, 1, '#ffc0e0');
+    px(pl.x - 10, pl.y - 4, 20, 3, pl.dryT > 0 ? '#e8c8d8' : pl.ice ? '#dff6ff' : '#5ab8f0');
+    if (pl.ice) px(pl.x - 6, pl.y - 4, 5, 1, '#ffffff'); else if (pl.dryT <= 0) px(pl.x - 8 + Math.floor(clock * 3) % 12, pl.y - 3, 3, 1, '#bfe8ff');
     // Mailbox (letters burst out when zapped)
     px(MAILBOX.x - 1, MAILBOX.y + 4, 2, 12, '#6a4a2a');
     outlined([[MAILBOX.x - 5, MAILBOX.y - 2, 10, 6]], MAILBOX.burstT > 0 ? '#2a2a3a' : '#3a6ad0');
@@ -2439,10 +2593,19 @@ function drawLane(day) {
     outlined([[d.x - 9, d.y - 12, 18, 12]], '#c84a3a');
     for (let r = 0; r < 5; r++) px(d.x - 10 + r * 2, d.y - 17 + r, 20 - r * 4, 1, '#8a3a2a');
     px(d.x - 3, d.y - 9, 7, 9, '#1a1420');
-    if (d.wakeT > 0) { px(d.x - 3, d.y - 8, 7, 5, '#c8a06a'); px(d.x - 2, d.y - 7, 1, 2, '#000'); px(d.x + 2, d.y - 7, 1, 2, '#000'); px(d.x, d.y - 5, 2, 1, '#2a1a1a'); }
+    if (BISCUIT.out) { /* the doghouse is empty: he's out on the lane */ }
+    else if (d.wakeT > 0 || BISCUIT.shakeT > 0) { px(d.x - 3, d.y - 8, 7, 5, '#c8a06a'); px(d.x - 2, d.y - 7, 1, 2, '#000'); px(d.x + 2, d.y - 7, 1, 2, '#000'); px(d.x, d.y - 5, 2, 1, '#2a1a1a'); }
     else { px(d.x - 1, d.y - 3, 3, 2, '#c8a06a'); ptext('Z', d.x + 8, d.y - 22 - Math.floor(clock % 2) * 2, '#ffffff'); }
-    // Garden gnome
-    if (!GNOME.gone) { const g = GNOME; outlined([[g.x - 2, g.y - 6, 5, 6]], '#3a6ad0'); px(g.x - 2, g.y - 9, 5, 3, '#f0f0f0'); px(g.x - 1, g.y - 13, 3, 4, '#e83a2a'); px(g.x, g.y - 15, 1, 2, '#e83a2a'); }
+    px(d.x + 9, d.y - 2, 5, 2, '#5a8ad0');   // water bowl
+    // Biscuit himself, out chasing people (he wobbles side to side while shaking off rain)
+    if (BISCUIT.out) { const sx = BISCUIT.x; if (BISCUIT.shakeT > 0) BISCUIT.x = sx + Math.sin(clock * 40) * 1.5; drawDog(BISCUIT); BISCUIT.x = sx; }
+    // Garden gnome, Gerald (tipped over, waddling, or standing proud)
+    if (!GNOME.gone) {
+        const g = GNOME, gx = Math.round(g.x + g.ox), hop = g.walkT > 0 ? -Math.round(Math.abs(Math.sin(clock * 8)) * 3) : 0, gy = g.y + hop;
+        if (g.tipT > 0) { outlined([[gx - 3, gy - 4, 6, 4]], '#3a6ad0'); px(gx + 3, gy - 4, 3, 3, '#f0f0f0'); px(gx + 6, gy - 3, 4, 2, '#e83a2a'); px(gx + 10, gy - 3, 2, 1, '#e83a2a'); }
+        else { outlined([[gx - 2, gy - 6, 5, 6]], '#3a6ad0'); px(gx - 2, gy - 9, 5, 3, '#f0f0f0'); px(gx - 1, gy - 13, 3, 4, '#e83a2a'); px(gx, gy - 15, 1, 2, '#e83a2a'); px(gx - 1, gy - 9, 1, 1, '#000'); px(gx + 1, gy - 9, 1, 1, '#000');
+            if (g.walkT > 0) { px(gx - 2 + Math.floor(clock * 8) % 2, gy, 2, 1, '#1a1420'); px(gx + 1 - Math.floor(clock * 8) % 2, gy, 2, 1, '#1a1420'); } }
+    }
     // Opal's flower bed
     for (let i = 0; i < 4; i++) { px(1334 + i * 5, 222, 4, 4, '#6a4a2a'); px(1335 + i * 5, 219, 2, 3, '#2e8a3a'); px(1335 + i * 5, 218, 2, 2, ['#ff9ad0', '#ffe14a', '#b05aff', '#ffffff'][i]); }
 }
@@ -3332,7 +3495,7 @@ function drawPerson(p) {
     }
     const frozen = p.frozenT > 0;
     const zapFlash = p.zapT > 0 && p.zapFull - p.zapT < 0.45;
-    const sooty = p.zapT > 0 && !zapFlash;
+    const sooty = (p.zapT > 0 && !zapFlash) || p.sootT > 0;   // also after a chimney puff
     const dn = p.defense ? p.defense.name : '';
     // Sunbathers lie flat on their towels
     if (p.activity === 'sunbathe' && !frozen && p.zapT <= 0 && p.downT <= 0 && !p.lostT && Math.abs(p.x - p.tx) < 2) {
@@ -3353,7 +3516,7 @@ function drawPerson(p) {
         px(x + d * 10 - 2, y - 6, 1, 1, '#000'); px(x + d * 10 + 1, y - 6, 1, 1, '#000');
         return;
     }
-    const twitch = sooty ? (Math.random() < 0.5 ? -1 : 1) : 0;
+    const twitch = p.zapT > 0 && !zapFlash ? (Math.random() < 0.5 ? -1 : 1) : 0;
     const small = !!p.small;
     const hw = small ? 9 : 10, hh = small ? 8 : 9;                  // big head
     const bw = p.wide ? 11 : small ? 7 : 8, bh = small ? 5 : 6;    // body

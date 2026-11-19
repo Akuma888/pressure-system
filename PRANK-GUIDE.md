@@ -1,4 +1,4 @@
-# Pressure System — Prank Guide (0.5.0)
+# Pressure System — Prank Guide (0.5.1)
 
 Every challenge, Almanac prank and interaction in Bayside.
 
@@ -36,7 +36,7 @@ Stars depend on time: ★★★ under 1 minute, ★★ under 2.5 minutes, ★ an
 | 8 | Lost and Found | Cause 2 fog bumps. |
 | 9 | Good Dog | Get Pepper to fetch 2 hats. |
 
-## Prank Almanac (ALMANAC): 72 pranks
+## Prank Almanac (ALMANAC): 81 pranks
 
 Each new prank is worth 100 points and gets a Bayside News headline.
 
@@ -114,6 +114,15 @@ Each new prank is worth 100 points and gets a Bayside News headline.
 | 70 | Wipeout | Surfing competition: gust up a monster wave. |
 | 71 | Surf's Down | Surfing competition: freeze the bay with the surfers on it. |
 | 72 | Riptide | Coastal flooding: gust someone standing in the surge. |
+| 73 | Beware of Dog | Zap Biscuit's doghouse on Seaside Lane and let him chase someone. |
+| 74 | Wet Dog | Rain on Biscuit's doghouse so he shakes himself dry on the neighbors. |
+| 75 | Gnome Tipping | Gust over Gerald the garden gnome. |
+| 76 | It Moved! | Zap Gerald the gnome and watch him waddle. |
+| 77 | Off Her Rocker | Gust Opal while she rocks on her porch. |
+| 78 | Chimney Sweep | Zap a cottage chimney to puff soot on the folks below. |
+| 79 | Tiny Rink | Freeze the kiddie pool with a twin in it. |
+| 80 | Dry Spell | Heat wave the kiddie pool dry. |
+| 81 | Direct Hit | Zap the weathervane on the pink cottage. |
 
 ## Holiday pranks (listed at the bottom of the Almanac)
 
@@ -215,7 +224,12 @@ Everything puts itself right after a while, except frozen water, which waits for
 ## Seaside Lane (0.5.0)
 The third area of town, past the marina. Tap **LANE ▶** from the park.
 - **Residents:** Grandma Opal (porch, mailbox, flower bed) and the twins Milo and Mae (swings, sprinkler). They stay on their side of the lagoon.
-- **Things to prank:** the mailbox (Zap), the swings (Gust), the sprinkler (Freeze), the laundry line (Gust), and Biscuit in his doghouse (Zap or Gust wakes him).
+- **Things to prank:**
+  - The mailbox (Zap), the swings (Gust), the sprinkler (Freeze) and the laundry line (Gust).
+  - Biscuit the dog: Zap his doghouse and he chases people; rain on it and he shakes dry on the neighbors.
+  - Gerald the gnome: Gust tips him over (Opal stands him back up); Zap makes him waddle.
+  - Opal's rocking chair (Gust her off it), the chimneys (Zap for soot), and the weathervane (Gust spins it, Zap for a direct hit).
+  - The kiddie pool: Freeze it into a rink, Heat Wave dries it, rain refills it.
 
 ## Random events (0.5.0)
 Every 3 to 6 minutes, one event starts and lasts 1 to 2 minutes. Chet announces it, a banner shows the time left, and the **EVENTS** panel lists which ones you've seen.

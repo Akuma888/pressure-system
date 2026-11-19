@@ -14,7 +14,8 @@ All characters, art, sounds and music are original.
 
 | Version | Date | Status |
 |---|---|---|
-| 0.5.0 | 2026-11-18 | **Installed on the phone and the tablet.** Seaside Lane and 11 random events. In the browser preview, every event ran start to finish, all 23 new pranks were triggered, and 9 minutes of simulated play with events ran with no errors. Not yet played on the devices |
+| 0.5.1 | 2026-11-19 | **Installed on the phone and the tablet.** More to do on Seaside Lane. In the browser preview, all 9 new pranks worked and 4 minutes of simulated play there ran with no errors. Not yet played on the devices |
+| 0.5.0 | 2026-11-18 | Installed on the phone and the tablet. Seaside Lane and 11 random events. In the browser preview, every event ran start to finish, all 23 new pranks were triggered, and 9 minutes of simulated play with events ran with no errors. Not yet played on the devices |
 | 0.4.0 | 2026-11-18 | Installed on the phone and the tablet. The interactive town: in the browser preview, all 22 new pranks worked and 12 minutes of simulated heavy play ran with no errors. Not yet played on the tablet |
 | 0.3.1 | 2026-11-18 | Installed on the phone and the tablet. Mosquitoes and Rainbows added, and the mayor's speeches and Pepper fixed. 35 minutes of simulated play with every tool ran with no errors. Not yet played on the devices |
 | 0.3.0 | 2026-11-18 | Installed on the phone and the tablet. In the browser preview, all 13 new pranks, the shop, moods and defenses, the panels and screen saver mode worked. Not yet played on the devices, and the screen saver has not been tried on the tablet |
@@ -22,6 +23,34 @@ All characters, art, sounds and music are original.
 | 0.1.0 | 2026-11-18 | Installed on the phone and the Galaxy Tab A 10.1 tablet. In the browser preview, all 6 tools, all 15 chain reactions, a challenge, rubber boots, the protest and Sunshine worked. Not yet played on the devices |
 
 ---
+
+## 0.5.1 — 2026-11-19
+**More to do on Seaside Lane**
+
+**Biscuit the dog**
+- **Zap his doghouse** and he charges out and chases the lane folks around ("NICE DOGGY! NICE DOGGY!"), then trots home to sleep.
+- **Rain on his doghouse** and he shakes himself dry all over whoever is near.
+
+**Gerald the garden gnome**
+- **Gust** tips him over, and Opal hurries over to stand him back up ("THERE YOU GO, GERALD.").
+- **Zap** brings him to life: he waddles around, then freezes. Opal: "DID THAT GNOME JUST... MOVE?!"
+
+**Opal's rocking chair:** gust her while she's rocking and she goes right off the back ("WHOA, NELLIE!").
+
+**Chimneys** on every cottage
+- They smoke on evenings and in winter.
+- Zap one for a puff of soot that blackens everyone near that cottage.
+
+**Kiddie pool** (new): the twins splash in it.
+- Freeze it into a tiny rink, and they slip around on it.
+- Heat Wave dries it up.
+- Rain, or a little time, refills it.
+
+**Weathervane** (new, on the pink cottage)
+- It points with the wind, and real wind in Milton turns it.
+- Gust sends it spinning, and a Zap gets a glowing direct hit.
+
+**New pranks** (the Almanac is now 81): Beware of Dog, Wet Dog, Gnome Tipping, It Moved!, Off Her Rocker, Chimney Sweep, Tiny Rink, Dry Spell, Direct Hit.
 
 ## 0.5.0 — 2026-11-18
 **Seaside Lane:** a third area of town, past the marina. Tap **LANE ▶** from the park; a wooden footbridge crosses the lagoon.
